@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Game Manager for E2</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+  body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #071324; color: #fff; min-height: 100vh; padding-bottom: 78px; }
+  header { background: linear-gradient(180deg, #102a4e, #091a32); padding: 18px 16px 14px; border-bottom: 1px solid rgba(100,181,246,.25); display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 20; }
+  .app-brand { display: flex; align-items: center; gap: 10px; }
+  .app-icon { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, #1e88e5, #00897b); display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 4px 12px rgba(0,0,0,.4); border: 1.5px solid #80d8ff; }
+  .app-brand h1 { font-size: 17px; font-weight: 800; color: #fff; }
+  .app-brand span { font-size: 12px; color: #80d8ff; display: block; }
+  .ver-badge { background: rgba(105,240,174,.15); border: 1px solid #69f0ae; color: #69f0ae; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 12px; }
+  .container { padding: 14px; max-width: 600px; margin: 0 auto; }
+  .tab-page { display: none; animation: fadeIn .2s ease; }
+  .tab-page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-card { background: linear-gradient(145deg, #153666, #0d2242); border: 1.5px solid #4da6ff; border-radius: 18px; padding: 18px; box-shadow: 0 10px 25px rgba(0,0,0,.45); margin-bottom: 16px; }
+  .hero-title { font-size: 19px; font-weight: 800; color: #ffd54f; margin-bottom: 4px; }
+  .hero-sub { font-size: 13px; color: #bbdefb; margin-bottom: 16px; line-height: 1.4; }
+  .btn-upd { width: 100%; background: linear-gradient(180deg, #1e88e5, #1565c0); border: none; border-bottom: 4px solid #0d47a1; color: #fff; font-size: 15px; font-weight: 800; padding: 14px; border-radius: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 16px rgba(21,101,192,.45); }
+  .btn-upd:active { transform: translateY(2px); }
+  .section-title { font-size: 15px; font-weight: 800; color: #90caf9; margin: 16px 0 10px; text-transform: uppercase; letter-spacing: .5px; }
+  .card { background: rgba(16,38,70,.85); border: 1px solid rgba(130,195,255,.2); border-radius: 14px; padding: 14px; margin-bottom: 10px; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; }
+  .card-head strong { font-size: 15px; color: #fff; }
+  .tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 8px; background: rgba(255,213,79,.15); color: #ffd54f; border: 1px solid rgba(255,213,79,.4); white-space: nowrap; }
+  .card p { font-size: 13px; color: #cfd8dc; line-height: 1.45; }
+  .wiki-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.08); font-size: 13px; }
+  .wiki-item:last-child { border-bottom: none; }
+  .wiki-cost { color: #ffd54f; font-weight: 700; text-align: right; }
+  nav { position: fixed; bottom: 0; left: 0; right: 0; background: #091a32; border-top: 1px solid rgba(100,181,246,.25); display: grid; grid-template-columns: repeat(3, 1fr); padding: 6px 4px 10px; z-index: 30; }
+  .nav-btn { background: none; border: none; color: #78909c; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; cursor: pointer; padding: 4px; }
+  .nav-btn span.ico { font-size: 20px; }
+  .nav-btn.active { color: #4fc3f7; }
+</style>
+</head>
+<body>
+<header>
+  <div class="app-brand">
+    <div class="app-icon">🎄</div>
+    <div>
+      <h1>Game Manager E2</h1>
+      <span>Официальный центр обновлений</span>
+    </div>
+  </div>
+  <div class="ver-badge">v1.0</div>
+</header>
+
+<div class="container">
+  <!-- ВКЛАДКА 1: ГЛАВНАЯ -->
+  <div id="tab-home" class="tab-page active">
+    <div class="hero-card">
+      <div class="hero-title">Ёлочка 2 (v1.0)</div>
+      <div class="hero-sub">Твоя зимняя полянка, 15 построек со стадиями, мини-игры «Собери три» и Маджонг, Колесо чудес и Снежный огород.</div>
+      <button class="btn-upd" id="check-update">⬇️ Скачать / Обновить APK (Google Drive)</button>
+    </div>
+
+    <div class="section-title">📢 Новости</div>
+    <div class="card">
+      <div class="card-head"><strong>Релиз v1.0 — Официальный выход</strong><span class="tag">Актуально</span></div>
+      <p>• Первый официальный релиз игры для Android с праздничной музыкой и кнопкой Вкл/Выкл.<br>• Доступны 3 зимние полянки: Зимняя опушка, Сказочная ярмарка и Ледяной дворец.<br>• Мини-игры «Собери три» (в нижнюю панель на 7 слотов), Маджонг, Колесо чудес и Снежный огород (10–60 минут).</p>
+    </div>
+  </div>
+
+  <!-- ВКЛАДКА 2: СПРАВОЧНИК -->
+  <div id="tab-wiki" class="tab-page">
+    <div class="section-title">🌲 Полянка 1: Зимняя опушка</div>
+    <div class="card">
+      <div class="wiki-item"><span>🎄 Главная Ёлочка (5 стадий)</span><span class="wiki-cost">от 25 🪄</span></div>
+      <div class="wiki-item"><span>🏠 Терем Деда Мороза (4 стадии)</span><span class="wiki-cost">от 30 🪄</span></div>
+      <div class="wiki-item"><span>🛷 Волшебные сани (4 стадии)</span><span class="wiki-cost">от 35 🪄</span></div>
+      <div class="wiki-item"><span>⛄ Снеговик-почтальон (4 стадии)</span><span class="wiki-cost">от 20 🪄</span></div>
+      <div class="wiki-item"><span>⛲ Ледяной фонтан (3 стадии)</span><span class="wiki-cost">от 40 🪄</span></div>
+    </div>
+
+    <div class="section-title">🎪 Полянка 2: Сказочная ярмарка</div>
+    <div class="card">
+      <div class="wiki-item"><span>🎄 Ярмарочная Ель (5 стадий)</span><span class="wiki-cost">от 70 🪄</span></div>
+      <div class="wiki-item"><span>🍪 Пряничный домик (4 стадии)</span><span class="wiki-cost">от 80 🪄</span></div>
+      <div class="wiki-item"><span>🎠 Зимняя карусель (4 стадии)</span><span class="wiki-cost">от 90 🪄</span></div>
+      <div class="wiki-item"><span>🎁 Лавка подарков (4 стадии)</span><span class="wiki-cost">от 75 🪄</span></div>
+      <div class="wiki-item"><span>💂 Щелкунчик (3 стадии)</span><span class="wiki-cost">от 85 🪄</span></div>
+    </div>
+
+    <div class="section-title">❄️ Полянка 3: Ледяной дворец</div>
+    <div class="card">
+      <div class="wiki-item"><span>💎 Хрустальная Ель (5 стадий)</span><span class="wiki-cost">от 140 🪄</span></div>
+      <div class="wiki-item"><span>🏰 Тронный зал (4 стадии)</span><span class="wiki-cost">от 150 🪄</span></div>
+      <div class="wiki-item"><span>🏛️ Хрустальный павильон (4 стадии)</span><span class="wiki-cost">от 160 🪄</span></div>
+      <div class="wiki-item"><span>🧙‍♂️ Дух Зимы (4 стадии)</span><span class="wiki-cost">от 140 🪄</span></div>
+      <div class="wiki-item"><span>🏆 Чаша Чудес (♾️ бесконечно)</span><span class="wiki-cost">от 180 🪄</span></div>
+    </div>
+
+    <div class="section-title">🌱 Награды Снежного огорода</div>
+    <div class="card">
+      <div class="wiki-item"><span>⏱ 10 минут</span><span class="wiki-cost">+70 🪄 | +40 🎟️ | +1 💎</span></div>
+      <div class="wiki-item"><span>⏱ 20 минут</span><span class="wiki-cost">+160 🪄 | +85 🎟️ | +2 💎</span></div>
+      <div class="wiki-item"><span>⏱ 30 минут</span><span class="wiki-cost">+270 🪄 | +140 🎟️ | +4 💎</span></div>
+      <div class="wiki-item"><span>⏱ 45 минут</span><span class="wiki-cost">+450 🪄 | +220 🎟️ | +6 💎</span></div>
+      <div class="wiki-item"><span>⏱ 60 минут</span><span class="wiki-cost">+680 🪄 | +320 🎟️ | +10 💎</span></div>
+    </div>
+  </div>
+
+  <!-- ВКЛАДКА 3: ПОМОЩЬ -->
+  <div id="tab-help" class="tab-page">
+    <div class="section-title">❓ Как обновлять игру</div>
+    <div class="card">
+      <div class="card-head"><strong>Сохранится ли мой прогресс?</strong></div>
+      <p>Да! Не удаляй старую «Ёлочку 2» перед обновлением. Просто скачай новый APK по кнопке на Главной вкладке и нажми «Обновить» — все твои полянки, палочки и рубины останутся на месте.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><strong>Как побеждать в «Собери три»?</strong></div>
+      <p>Сначала разбирай верхний светлый слой плиток, чтобы открыть нижние тёмные. Старайся не забивать все 7 слотов разными картинками — всегда держи 2–3 свободных места в запасе.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><strong>О приложении</strong></div>
+      <p><strong>Game Manager for E2</strong> — официальный компаньон для игры «Ёлочка 2» (<code>com.example.a2</code>). Актуальная версия: <strong>v1.0</strong>.</p>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <button class="nav-btn active" onclick="switchTab('home', this)"><span class="ico">🏠</span>Главная</button>
+  <button class="nav-btn" onclick="switchTab('wiki', this)"><span class="ico">📖</span>Справочник</button>
+  <button class="nav-btn" onclick="switchTab('help', this)"><span class="ico">⚙️</span>Помощь</button>
+</nav>
+
+<script>
+  const FILE_ID = '1sZdIWY5ApsHI-ETjy1SPX1zHZ-GoPdGa';
+  const HOST = [104,116,116,112,115,58,47,47,100,114,105,118,101,46,103,111,111,103,108,101,46,99,111,109,47,102,105,108,101,47,100,47].map(c => String.fromCharCode(c)).join('');
+  const UPDATE_URL = HOST + FILE_ID + '/view?usp=sharing';
+
+  function switchTab(name, btn) {
+    document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  document.getElementById('check-update').onclick = () => {
+    window.location.href = UPDATE_URL;
+  };
+</script>
+</body>
+</html>
